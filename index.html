@@ -1,376 +1,1521 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Architecture of Ethical Reasoning</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- 
-    Chosen Palette: Professional Indigo & Slate
-    Application Structure Plan: A thematic SPA divided into five core sections that mirror the essay's logical flow but are presented for interactive exploration. 1) Introduction with a "Gaming Discovery" hook. 2) A section detailing the Personal Reality Framework (PRF). 3) A deep dive into the "Three Universal Coordination Principles." 4) An interactive "Ethical Logic Toolkit" where users can explore ATL, STIT, and Coalition Logic. 5) A capstone "Ethical Cartography" simulation where users apply the entire framework to the AI Ethics case study. This structure guides the user from the foundational discovery to practical application, making the framework a usable tool rather than just a theoretical text.
-    Visualization & Content Choices: Report Info: Gaming Discovery Data -> Goal: Show evidence -> Viz: Bar Chart -> Interaction: Hover to see data points. -> Justification: The bar chart makes the performance advantages of diverse teams immediately apparent and impactful. -> Library: Chart.js. Report Info: PRF Components -> Goal: Explain -> Viz: Clickable cards -> Interaction: Click reveals details of each component (B, R, O, A+, C) and the UEV. Report Info: ATCF Components -> Goal: Explain measurement -> Viz: Doughnut Chart -> Interaction: Hover for component descriptions -> Justification: A doughnut chart is a good way to show a whole composed of parts (the ATCF score). -> Library: Chart.js. Report Info: Logical Tools -> Goal: Explain -> Viz: Tabbed interface for ATL, STIT, Coalition Logic -> Interaction: User clicks tabs to switch between explanations of the logical tools. Report Info: AI Ethics Case Study -> Goal: Simulate -> Viz: Step-by-step interactive workflow -> Interaction: User clicks through the 6 steps of the Ethical Cartography process, seeing how each tool is applied to generate a robust solution. This makes the abstract process concrete and actionable.
-    CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
-    -->
+    <title>The Capability Engine - A History of Philosophy's Practical Tools</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9; /* slate-100 */
-            color: #334155; /* slate-700 */
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
         }
-        .section-title {
-            color: #4338ca; /* indigo-700 */
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
         }
-        .interactive-card {
-            transition: all 0.3s ease-in-out;
-            border: 1px solid #cbd5e1; /* slate-300 */
+
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
         }
-        .interactive-card:hover, .interactive-card.active {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-            border-color: #4f46e5; /* indigo-600 */
+
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 15px;
+            font-weight: 700;
         }
-        .chart-container {
+
+        .subtitle {
+            color: #555;
+            font-size: 1.4em;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: #777;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-button {
+            padding: 14px 28px;
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.05em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #667eea;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-button:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .content-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            margin-bottom: 25px;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 2.4em;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin: 30px 0 20px 0;
+            font-size: 1.8em;
+        }
+
+        h4 {
+            color: #555;
+            margin: 20px 0 15px 0;
+            font-size: 1.4em;
+        }
+
+        .insight-box {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6f0 100%);
+            border-left: 6px solid #667eea;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .insight-box h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+
+        .key-point {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #764ba2;
+        }
+
+        .civilization-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .civilization-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 5px solid #667eea;
+            cursor: pointer;
+        }
+
+        .civilization-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .civilization-card.india {
+            border-top-color: #e74c3c;
+        }
+
+        .civilization-card.china {
+            border-top-color: #f39c12;
+        }
+
+        .civilization-card.greece {
+            border-top-color: #3498db;
+        }
+
+        .civilization-card h3 {
+            margin-top: 0;
+            font-size: 1.6em;
+        }
+
+        .civilization-card.india h3 {
+            color: #e74c3c;
+        }
+
+        .civilization-card.china h3 {
+            color: #f39c12;
+        }
+
+        .civilization-card.greece h3 {
+            color: #3498db;
+        }
+
+        .timeline {
             position: relative;
-            height: 300px;
+            padding: 30px 0;
+            margin: 30px 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 20px 0 20px 50px;
+            border-left: 3px solid #667eea;
+            margin-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 25px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #667eea;
+            box-shadow: 0 0 0 4px white, 0 0 0 6px #667eea;
+        }
+
+        .timeline-item h4 {
+            margin-top: 0;
+            color: #667eea;
+        }
+
+        .framework-table {
             width: 100%;
-            max-width: 600px;
-            margin: auto;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
         }
-        .tab-btn.active {
-            background-color: #4f46e5;
+
+        .framework-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1em;
         }
-        .step-item.active .step-circle {
-            background-color: #4f46e5;
+
+        .framework-table td {
+            padding: 16px 18px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .framework-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .framework-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .interactive-map {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .region-selector {
+            display: inline-block;
+            margin: 15px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            min-width: 200px;
+        }
+
+        .region-selector:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .region-selector.selected {
+            background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
-            border-color: #4f46e5;
+            border-color: #764ba2;
         }
-         .step-item.active .step-title {
-            color: #4338ca;
+
+        .region-selector h4 {
+            margin: 0 0 10px 0;
+        }
+
+        .result-box {
+            background: #f0f7ff;
+            border: 3px solid #667eea;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateX(-30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+
+        .tool-list {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .tool-item {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .tool-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tool-item strong {
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .abcd-framework {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .abcd-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #667eea;
+        }
+
+        .abcd-card h4 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .abcd-card.agency {
+            border-top-color: #e74c3c;
+        }
+
+        .abcd-card.context {
+            border-top-color: #f39c12;
+        }
+
+        .abcd-card.dynamics {
+            border-top-color: #3498db;
+        }
+
+        .abcd-card.beauty {
+            border-top-color: #9b59b6;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 35px;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        .highlight {
+            background: linear-gradient(180deg, transparent 60%, #ffeb3b70 60%);
+            padding: 2px 5px;
+            font-weight: 600;
+        }
+
+        blockquote {
+            border-left: 5px solid #667eea;
+            padding-left: 25px;
+            margin: 25px 0;
+            font-style: italic;
+            color: #555;
+            background: #f8f9fa;
+            padding: 20px 20px 20px 25px;
+            border-radius: 5px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 968px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .comparison-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-box h4 {
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid;
+        }
+
+        .comparison-box.india h4 {
+            border-bottom-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        .comparison-box.china h4 {
+            border-bottom-color: #f39c12;
+            color: #f39c12;
+        }
+
+        .comparison-box.greece h4 {
+            border-bottom-color: #3498db;
+            color: #3498db;
+        }
+
+        .thinker-profile {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .thinker-profile h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .dates {
+            color: #888;
+            font-style: italic;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                width: 100%;
+            }
+
+            .civilization-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-section {
+                padding: 25px;
+            }
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #764ba2;
+        }
+
+        .principle-box {
+            background: #e8f5e9;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #4caf50;
+        }
+
+        .principle-box h4 {
+            color: #2e7d32;
+            margin-top: 0;
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-700">
+<body>
+    <div class="container">
+        <header>
+            <h1>The Capability Engine</h1>
+            <p class="subtitle">A History of Philosophy's Practical Tools</p>
+            <p class="tagline">How Ancient Thinkers Developed Humanity's Coordination Superpowers</p>
+        </header>
 
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
-            <h1 class="text-xl font-bold text-indigo-700">Ethical Architecture</h1>
-            <div class="hidden md:flex space-x-6 text-sm">
-                <a href="#foundation" class="text-slate-600 hover:text-indigo-600 transition">Foundation</a>
-                <a href="#principles" class="text-slate-600 hover:text-indigo-600 transition">Principles</a>
-                <a href="#language" class="text-slate-600 hover:text-indigo-600 transition">Language</a>
-                <a href="#toolkit" class="text-slate-600 hover:text-indigo-600 transition">Toolkit</a>
-                <a href="#cartography" class="text-slate-600 hover:text-indigo-600 transition">Cartography</a>
-            </div>
+        <nav class="nav-tabs">
+            <button class="tab-button active" onclick="showTab('foundation', this)">Foundation</button>
+            <button class="tab-button" onclick="showTab('axial', this)">Axial Age</button>
+            <button class="tab-button" onclick="showTab('india', this)">Indian Tools</button>
+            <button class="tab-button" onclick="showTab('china', this)">Chinese Tools</button>
+            <button class="tab-button" onclick="showTab('greece', this)">Greek Tools</button>
+            <button class="tab-button" onclick="showTab('synthesis', this)">ABCD Synthesis</button>
+            <button class="tab-button" onclick="showTab('explorer', this)">Interactive Explorer</button>
         </nav>
-    </header>
 
-    <main class="container mx-auto px-6 py-12">
+        <!-- Foundation Section -->
+        <div id="foundation" class="content-section active">
+            <h2>1.0 The Foundation: Capabilities Before Beliefs</h2>
 
-        <section id="intro" class="text-center mb-24">
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">The Architecture of Ethical Reasoning</h2>
-            <p class="max-w-3xl mx-auto text-lg text-slate-600">
-                This is a unified framework for applied ethics, moving from abstract theory to a practical science of coordination. It provides worldview-agnostic tools to navigate complex moral decisions and design effective ethical systems.
-            </p>
-        </section>
+            <div class="insight-box">
+                <h3>Core Insight</h3>
+                <p>Before philosophy, humanity had already developed profound capabilities for cooperation. The thinkers of the Axial Age didn't invent coordination—they systematically examined and refined it.</p>
+            </div>
 
-        <section id="foundation" class="mb-24 pt-8">
-            <h3 class="text-3xl font-bold text-center mb-2 section-title">Part I: The Foundation</h3>
-            <p class="text-center max-w-2xl mx-auto mb-12 text-slate-600">
-                A key discovery from over 4,000 international gaming sessions grounds this framework: culturally diverse teams consistently outperform homogeneous ones when they focus on coordination capabilities rather than shared beliefs.
-            </p>
-            <div class="bg-white p-8 rounded-xl shadow-lg">
-                <h4 class="text-xl font-bold text-center mb-4">Performance Advantage of Diverse Teams</h4>
-                <div class="chart-container">
-                    <canvas id="performanceChart"></canvas>
+            <h3>1.1 Primal Expertise: Cooperation as a Human Superpower</h3>
+            <p>For hundreds of thousands of years, humans honed sophisticated capabilities for collective action. These primal capabilities—forged in cooperative hunting, child-rearing, and resource management—demonstrate that our species' core competency has always been <span class="highlight">working together through shared practices, not necessarily shared metaphysics</span>.</p>
+
+            <h3>1.2 Language: The Original Meta-Capability</h3>
+            <div class="key-point">
+                <p><strong>Critical Discovery:</strong> Language demonstrates that coordination depends on <span class="highlight">compatible capability, not shared belief</span>.</p>
+                <p>A Christian and an atheist can coordinate perfectly through language, debating the very nature of existence, because they share a functional grasp of grammar, vocabulary, and convention. Their metaphysical worldviews are incompatible, but their linguistic capabilities are not.</p>
+            </div>
+
+            <div class="quote-box">
+                <p><em>"Communication is an act of intricate coordination, relying on recursively generated grammar, models of a listener's knowledge, and shared conventions that evolved without a central planner."</em></p>
+                <p style="text-align: right; margin-top: 10px;">— Steven Pinker, cognitive scientist</p>
+            </div>
+
+            <h3>1.3 The Stag Hunt: A Model for Practical Coordination</h3>
+            <p>Early humans solved the coordination problem of cooperative hunting not through shared theology or central authority, but through a suite of developed capabilities:</p>
+
+            <div class="tool-list">
+                <div class="tool-item">
+                    <strong>Shared Understanding of Roles:</strong> Practical agreement on who drives the animal, who waits in ambush, who delivers the final strike
+                </div>
+                <div class="tool-item">
+                    <strong>Reputation Systems:</strong> Informal but effective tracking of who is reliable and who is not
+                </div>
+                <div class="tool-item">
+                    <strong>Communication Systems:</strong> Signals and planning to coordinate actions in real-time
+                </div>
+                <div class="tool-item">
+                    <strong>Learned Skills:</strong> Mastery of tracking, weapon use, and animal behavior
+                </div>
+                <div class="tool-item">
+                    <strong>Shared Practices for Division:</strong> Established norms for dividing the kill
                 </div>
             </div>
-            <div class="mt-12">
-                 <h4 class="text-2xl font-bold text-center mb-6">Your Ethical Mind as Living Architecture: The PRF</h4>
-                 <div class="grid md:grid-cols-3 gap-6">
-                    <div class="col-span-3 md:col-span-1 space-y-4">
-                         <div id="prf-card-b" class="interactive-card bg-white p-4 rounded-lg cursor-pointer"><strong>B:</strong> Belief System</div>
-                         <div id="prf-card-r" class="interactive-card bg-white p-4 rounded-lg cursor-pointer"><strong>R:</strong> Rule System</div>
-                         <div id="prf-card-o" class="interactive-card bg-white p-4 rounded-lg cursor-pointer"><strong>O:</strong> Ontological System</div>
-                         <div id="prf-card-a" class="interactive-card bg-white p-4 rounded-lg cursor-pointer"><strong>A+:</strong> Authenticity System</div>
-                         <div id="prf-card-c" class="interactive-card bg-white p-4 rounded-lg cursor-pointer"><strong>C:</strong> Coordination Capabilities</div>
-                         <div id="prf-card-uev" class="interactive-card bg-white p-4 rounded-lg cursor-pointer"><strong>UEV:</strong> Unified Experience Vector</div>
-                    </div>
-                    <div id="prf-detail-view" class="md:col-span-2 bg-white p-6 rounded-xl shadow-lg">
-                        <h5 id="prf-detail-title" class="font-bold text-xl mb-2 text-indigo-700">Click a component to learn more</h5>
-                        <p id="prf-detail-text" class="text-slate-600">Your moral reasoning operates through an integrated, measurable system. This Personal Reality Framework (PRF) is the living architecture of your ethical mind.</p>
-                    </div>
-                 </div>
-            </div>
-        </section>
 
-        <section id="principles" class="mb-24 pt-8">
-            <h3 class="text-3xl font-bold text-center mb-2 section-title">The Three Universal Coordination Principles</h3>
-            <p class="text-center max-w-2xl mx-auto mb-12 text-slate-600">
-                Cross-cultural research reveals that all effective ethical coordination, regardless of the specific moral tradition, relies on three organizational principles.
-            </p>
-            <div class="grid md:grid-cols-3 gap-8">
-                 <div class="bg-white p-6 rounded-lg shadow-lg text-center">
-                    <div class="text-4xl mb-4">1</div>
-                    <h4 class="font-bold text-xl mb-2">Capability-Based Connection</h4>
-                    <p class="text-slate-600">Coordination emerges from recognizing others' ethical capabilities, not from demanding shared beliefs. A utilitarian and a deontologist can work together by respecting each other's analytical strengths.</p>
+            <div class="principle-box">
+                <h4>🔑 Foundational Principle</h4>
+                <p><strong>Coordination hinges on compatible capabilities, not on synchronized beliefs.</strong></p>
+                <p>This principle underlies all subsequent philosophical development and remains crucial for understanding how diverse people can work together effectively.</p>
+            </div>
+        </div>
+
+        <!-- Axial Age Section -->
+        <div id="axial" class="content-section">
+            <h2>2.0 The Axial Age: A Global Awakening (800-300 BCE)</h2>
+
+            <div class="insight-box">
+                <h3>The Remarkable Convergence</h3>
+                <p>Between roughly 800 and 300 BCE, a remarkable shift occurred across multiple, largely disconnected civilizations. Thinkers in China, India, and Greece began to <span class="highlight">systematically question inherited traditions and deliberately seek to improve their methods of understanding</span>.</p>
+            </div>
+
+            <h3>2.1 The Urgent Problems Driving Discovery</h3>
+            <p>These early thinkers were pragmatists solving immediate, pressing problems:</p>
+
+            <div class="comparison-grid">
+                <div class="comparison-box india">
+                    <h4>🕉️ India</h4>
+                    <p><strong>Context:</strong> Rapid urbanization, existential anxiety</p>
+                    <p><strong>Question:</strong> "I'm suffering intensely—what causes this and how do I stop it?"</p>
                 </div>
-                 <div class="bg-white p-6 rounded-lg shadow-lg text-center">
-                    <div class="text-4xl mb-4">2</div>
-                    <h4 class="font-bold text-xl mb-2">Temporal Coherence</h4>
-                    <p class="text-slate-600">Ethical decisions must integrate past wisdom, present reality, and future consequences. This ability to maintain coherence across time is a measurable predictor of ethical capability.</p>
+                <div class="comparison-box china">
+                    <h4>☯️ China</h4>
+                    <p><strong>Context:</strong> Warring States Period, social collapse</p>
+                    <p><strong>Question:</strong> "Our civilization is falling apart—how do we restore harmony?"</p>
                 </div>
-                 <div class="bg-white p-6 rounded-lg shadow-lg text-center">
-                    <div class="text-4xl mb-4">3</div>
-                    <h4 class="font-bold text-xl mb-2">Cross-Scale Organization</h4>
-                    <p class="text-slate-600">The same architectural principles that enable individual moral agency also enable effective family, institutional, and societal ethics. Ethical systems are fractal.</p>
+                <div class="comparison-box greece">
+                    <h4>🏛️ Greece</h4>
+                    <p><strong>Context:</strong> Conflicting city-states, competing laws</p>
+                    <p><strong>Question:</strong> "Different cities have completely different laws—which are actually just?"</p>
                 </div>
             </div>
-        </section>
 
-        <section id="language" class="mb-24 pt-8">
-            <h3 class="text-3xl font-bold text-center mb-2 section-title">Part II: The Language of Capability</h3>
-            <p class="text-center max-w-2xl mx-auto mb-12 text-slate-600">
-                This framework revolutionizes how we understand ethical statements. Instead of asking what a statement like "We should help the poor" *means* as a universal truth, we ask what *capabilities* an agent needs to work with it effectively.
-            </p>
-            <div class="bg-white rounded-xl shadow-lg p-8">
-                <h4 class="text-xl font-bold text-center">Capability Specification for: "We Should Help the Poor"</h4>
-                <p class="text-center text-sm text-slate-500 mb-8">Effective use of this statement requires four distinct capabilities:</p>
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-                    <div>
-                        <div class="mx-auto bg-indigo-100 text-indigo-700 w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold">R</div>
-                        <h5 class="font-semibold mt-4">Recognition</h5>
-                        <p class="text-sm text-slate-500">Ability to identify poverty's impacts.</p>
-                    </div>
-                    <div>
-                        <div class="mx-auto bg-indigo-100 text-indigo-700 w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold">R</div>
-                        <h5 class="font-semibold mt-4">Response</h5>
-                        <p class="text-sm text-slate-500">Procedural knowledge for anti-poverty actions.</p>
-                    </div>
-                    <div>
-                        <div class="mx-auto bg-indigo-100 text-indigo-700 w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold">C</div>
-                        <h5 class="font-semibold mt-4">Coordination</h5>
-                        <p class="text-sm text-slate-500">Skills to work with others on complementary actions.</p>
-                    </div>
-                    <div>
-                        <div class="mx-auto bg-indigo-100 text-indigo-700 w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold">A</div>
-                        <h5 class="font-semibold mt-4">Assessment</h5>
-                        <p class="text-sm text-slate-500">Meta-capacity to evaluate and improve strategies.</p>
-                    </div>
+            <h3>2.2 The "Workshop" Metaphor</h3>
+            <div class="key-point">
+                <p>The development of philosophy can be understood as a <strong>workshop</strong> being built across generations:</p>
+                <ul>
+                    <li>Early thinkers were craftspeople solving local problems</li>
+                    <li>They invented practical tools that worked</li>
+                    <li>Effective tools were kept, refined, and passed down</li>
+                    <li>Each generation inherited this collection and added innovations</li>
+                    <li>Only after centuries could people recognize that a sophisticated workshop had emerged</li>
+                </ul>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>800 BCE</h4>
+                    <p>Upanishadic period begins in India - systematic inquiry into consciousness and self</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>600 BCE</h4>
+                    <p>Ionian natural philosophers in Greece begin seeking underlying patterns (logos)</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>551 BCE</h4>
+                    <p>Confucius born in China - develops role-based character cultivation</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>563 BCE</h4>
+                    <p>Buddha born in India - creates systematic training for working with impermanence</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>470 BCE</h4>
+                    <p>Socrates born in Greece - develops method of systematic self-examination</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>300 BCE</h4>
+                    <p>Hellenistic schools emerge - tools for personal resilience in chaos</p>
                 </div>
             </div>
-        </section>
 
-        <section id="toolkit" class="mb-24 pt-8">
-            <h3 class="text-3xl font-bold text-center mb-2 section-title">Part III: The Measurement Toolkit</h3>
-             <p class="text-center max-w-2xl mx-auto mb-12 text-slate-600">
-                This framework integrates formal logic as a practical toolkit for ethical reasoning. Explore the different tools and their applications below.
-            </p>
-            <div class="bg-white rounded-xl shadow-lg">
-                <div class="flex border-b border-slate-200">
-                    <button class="tab-btn flex-1 p-4 font-semibold text-slate-500 transition active" data-tab="atl">ATL</button>
-                    <button class="tab-btn flex-1 p-4 font-semibold text-slate-500 transition" data-tab="stit">STIT</button>
-                    <button class="tab-btn flex-1 p-4 font-semibold text-slate-500 transition" data-tab="coalition">Coalition Logic</button>
-                    <button class="tab-btn flex-1 p-4 font-semibold text-slate-500 transition" data-tab="atcf">ATCF</button>
+            <h3>2.3 The Emergence of Recursive Capability Development</h3>
+            <div class="principle-box">
+                <h4>🔄 The Central Discovery</h4>
+                <p><strong>Humans were developing the capacity to deliberately develop their own capacities.</strong></p>
+                <p>This recursive loop—using reasoning to improve reasoning, questioning to improve questioning—was a monumental breakthrough. It was the moment humanity began to systematically bootstrap its own development.</p>
+            </div>
+        </div>
+
+        <!-- Indian Tools Section -->
+        <div id="india" class="content-section">
+            <h2>3.0 Indian Thinkers: Tools for Examining Consciousness and Agency</h2>
+
+            <div class="insight-box">
+                <h3>Primary Focus: Agency (A)</h3>
+                <p>Faced with intense existential anxiety from rapid social change, Indian thinkers developed practical tools for examining the inner world of consciousness and understanding human agency.</p>
+            </div>
+
+            <div class="civilization-card india">
+                <h3>🕉️ The Indian Contribution</h3>
+                <p><strong>Core Problem:</strong> Suffering from impermanence, social upheaval, existential anxiety</p>
+                <p><strong>Primary Innovation:</strong> Tools for distinguishing the essential from the temporary, understanding long-range causation</p>
+                <p><strong>Key Figures:</strong> Upanishadic sages, Buddha, Jain thinkers</p>
+            </div>
+
+            <h3>3.1 The Upanishadic Inquiry: A Practice of Distinction</h3>
+            <div class="thinker-profile">
+                <h4>The Upanishads</h4>
+                <p class="dates">c. 800-500 BCE</p>
+                <p><strong>Question:</strong> What is the "self" that persists even as our bodies, thoughts, and circumstances constantly change?</p>
+                <p><strong>Method:</strong> Systematic elimination—distinguishing what you truly are from temporary phenomena</p>
+            </div>
+
+            <div class="key-point">
+                <h4>🧰 Portable Tool Discovered</h4>
+                <p><strong>The practice of distinguishing the essential from the temporary</strong></p>
+                <p>This tool creates psychological distance from sources of anxiety and functions regardless of metaphysical commitments:</p>
+                <ul>
+                    <li>"Is my social status me, or is it a temporary experience?"</li>
+                    <li>"Am I my anxious thoughts, or am I the awareness observing them?"</li>
+                    <li>"Is my identity defined by this failure, or is this just one event in a longer story?"</li>
+                </ul>
+            </div>
+
+            <h3>3.2 Karma: A Framework for Long-Range Causation</h3>
+            <div class="principle-box">
+                <h4>The Feedback Loop of Character Development</h4>
+                <p><strong>Karma</strong> describes how:</p>
+                <ol>
+                    <li>Intentional actions create tendencies</li>
+                    <li>These tendencies shape character</li>
+                    <li>Character influences future actions</li>
+                    <li>Actions compound over time to shape the actor</li>
+                </ol>
+            </div>
+
+            <div class="quote-box">
+                <p><strong>Example:</strong> Consistently telling small lies doesn't just affect the immediate situation; it rewires the liar, making future lies easier and truth-telling harder. This is a powerful model for personal development, revealing how small, repeated patterns become dispositions that define long-term trajectories.</p>
+            </div>
+
+            <h3>3.3 The Buddha's Application: Training for Impermanence</h3>
+            <div class="thinker-profile">
+                <h4>Siddhartha Gautama (The Buddha)</h4>
+                <p class="dates">c. 563-483 BCE</p>
+                <p><strong>Core Analysis:</strong> Suffering arises from craving (tanha) for that which is inherently impermanent (anicca)</p>
+                <p><strong>Solution:</strong> Train yourself to relate skillfully to reality without clinging</p>
+            </div>
+
+            <h4>The Eightfold Path: An Explicit Capability Training System</h4>
+            <div class="tool-list">
+                <div class="tool-item">
+                    <strong>Right Understanding:</strong> Seeing reality clearly (impermanence, causation, no-self)
                 </div>
-                <div class="p-8">
-                    <div id="tab-content-atl" class="tab-content">
-                        <h4 class="text-xl font-bold">Alternating-Time Temporal Logic (ATL)</h4>
-                        <p class="text-sm text-slate-500 mb-4">For Strategic Ethical Analysis</p>
-                        <p>ATL shifts the question from "Is this action right?" to "Do we have a strategy to ensure an ethical outcome?" It transforms abstract moral debate into practical analysis of capabilities and coordination.</p>
-                        <p class="mt-2 text-sm bg-slate-50 p-3 rounded-lg"><strong>Example:</strong> "Does our society have coalition strategies to guarantee universal healthcare access, regardless of political opposition or economic shifts?"</p>
-                    </div>
-                    <div id="tab-content-stit" class="tab-content hidden">
-                        <h4 class="text-xl font-bold">"Seeing To It That" Logic (STIT)</h4>
-                        <p class="text-sm text-slate-500 mb-4">For Personal Moral Agency</p>
-                        <p>STIT formalizes individual responsibility. It distinguishes between hoping for an outcome and having the actual capability to ethically ensure it happens. This prevents making commitments based on good intentions alone.</p>
-                         <p class="mt-2 text-sm bg-slate-50 p-3 rounded-lg"><strong>Example:</strong> It helps differentiate "I hope I'll be a good parent" (a wish) from "I have the skills and resources to ensure my child receives needed care" (a commitment based on capability).</p>
-                    </div>
-                    <div id="tab-content-coalition" class="tab-content hidden">
-                        <h4 class="text-xl font-bold">Coalition Logic</h4>
-                         <p class="text-sm text-slate-500 mb-4">For Distributed Ethical Responsibility</p>
-                        <p>This tool is for problems no single person can solve. It models how groups can coordinate their capabilities to achieve ethical outcomes that are beyond any individual's power.</p>
-                        <p class="mt-2 text-sm bg-slate-50 p-3 rounded-lg"><strong>Example:</strong> "What combination of roles (HR, leadership, staff) and capabilities is needed to eliminate hiring bias, and how must they coordinate to succeed?"</p>
-                    </div>
-                    <div id="tab-content-atcf" class="tab-content hidden grid md:grid-cols-2 gap-6 items-center">
-                        <div>
-                            <h4 class="text-xl font-bold">Adaptive Temporal Coherence Function (ATCF)</h4>
-                            <p class="text-sm text-slate-500 mb-4">For Mathematical Ethics Across Time</p>
-                            <p>The ATCF is a measurable assessment of an agent's ability to maintain a coherent ethical identity over time. High scores predict superior ethical decision-making. It has four key components.</p>
-                        </div>
-                        <div class="chart-container" style="height: 250px;">
-                             <canvas id="atcfChart"></canvas>
-                        </div>
-                    </div>
+                <div class="tool-item">
+                    <strong>Right Intention:</strong> Cultivating renunciation, goodwill, harmlessness
+                </div>
+                <div class="tool-item">
+                    <strong>Right Speech:</strong> Training in truthful, harmonious, gentle, meaningful communication
+                </div>
+                <div class="tool-item">
+                    <strong>Right Action:</strong> Developing ethical conduct that doesn't harm self or others
+                </div>
+                <div class="tool-item">
+                    <strong>Right Livelihood:</strong> Choosing work that doesn't cause suffering
+                </div>
+                <div class="tool-item">
+                    <strong>Right Effort:</strong> Cultivating wholesome states, abandoning unwholesome ones
+                </div>
+                <div class="tool-item">
+                    <strong>Right Mindfulness:</strong> Developing clear awareness of body, feelings, mind, phenomena
+                </div>
+                <div class="tool-item">
+                    <strong>Right Concentration:</strong> Training the mind through meditative practices
                 </div>
             </div>
-        </section>
 
-        <section id="cartography" class="pt-8">
-            <h3 class="text-3xl font-bold text-center mb-2 section-title">Part IV: Applied Integration - Ethical Cartography</h3>
-            <p class="text-center max-w-2xl mx-auto mb-12 text-slate-600">
-                Ethical Cartography is the unified process in action. It's about mapping a moral territory and designing navigation routes, not just arguing about destinations. Let's apply it to the challenge of developing AI Ethics Guidelines.
-            </p>
-            <div class="bg-white rounded-xl shadow-lg p-8">
-                 <div class="flex flex-col md:flex-row gap-8">
-                    <div class="w-full md:w-1/3 space-y-2">
-                        <div id="step-1" class="step-item interactive-card p-3 rounded-lg cursor-pointer active">
-                            <h5 class="step-title font-semibold">1. Cross-Scale Analysis</h5>
-                        </div>
-                        <div id="step-2" class="step-item interactive-card p-3 rounded-lg cursor-pointer">
-                            <h5 class="step-title font-semibold">2. PRF Proposition Development</h5>
-                        </div>
-                        <div id="step-3" class="step-item interactive-card p-3 rounded-lg cursor-pointer">
-                             <h5 class="step-title font-semibold">3. Strategic Analysis (ATL)</h5>
-                        </div>
-                        <div id="step-4" class="step-item interactive-card p-3 rounded-lg cursor-pointer">
-                             <h5 class="step-title font-semibold">4. Agency Assessment (STIT)</h5>
-                        </div>
-                         <div id="step-5" class="step-item interactive-card p-3 rounded-lg cursor-pointer">
-                             <h5 class="step-title font-semibold">5. Temporal Check (ATCF)</h5>
-                        </div>
-                         <div id="step-6" class="step-item interactive-card p-3 rounded-lg cursor-pointer">
-                             <h5 class="step-title font-semibold">6. Game-Theoretic Validation</h5>
-                        </div>
-                    </div>
-                    <div class="w-full md:w-2/3 bg-slate-50 p-6 rounded-lg">
-                        <h4 id="step-detail-title" class="font-bold text-xl mb-2 text-indigo-700"></h4>
-                        <p id="step-detail-text" class="text-slate-600"></p>
-                    </div>
-                 </div>
+            <div class="principle-box">
+                <h4>🎯 Key Innovation</h4>
+                <p>The Eightfold Path is not a system of beliefs to adopt, but <strong>trainable capacities that reinforce one another</strong>, creating a comprehensive method for working skillfully with the nature of reality.</p>
             </div>
-        </section>
+        </div>
 
-    </main>
-    <footer class="text-center py-8 text-sm text-slate-500">
-        <p>The Architecture of Ethical Reasoning: A Unified Framework. FAIM-QIRF.</p>
-        <a href="https://rmertzman-tech.github.io/capability-coordination-framework/index.html" class="hover:text-indigo-600 underline" target="_blank">Technical Repository</a>
-    </footer>
+        <!-- Chinese Tools Section -->
+        <div id="china" class="content-section">
+            <h2>4.0 Chinese Thinkers: Tools for Reading Context and Creating Harmony</h2>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Smooth scroll for nav links
-            document.querySelectorAll('header nav a').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                });
-            });
+            <div class="insight-box">
+                <h3>Primary Focus: Context (C)</h3>
+                <p>Driven by the brutal collapse of social order in the Warring States Period, Chinese thinkers developed practical methods for restoring harmony by learning to read social context and work with natural patterns.</p>
+            </div>
 
-            // Performance Chart
-            const perfCtx = document.getElementById('performanceChart').getContext('2d');
-            new Chart(perfCtx, {
-                type: 'bar',
-                data: {
-                    labels: ['Complex Dilemmas', 'Adaptation', 'Innovation', 'Stakeholder Satisfaction'],
-                    datasets: [{
-                        label: '% Superior Performance of Diverse Teams',
-                        data: [23, 40, 35, 52],
-                        backgroundColor: 'rgba(79, 70, 229, 0.6)',
-                        borderColor: 'rgba(79, 70, 229, 1)',
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    maintainAspectRatio: false,
-                    scales: { y: { beginAtZero: true, max: 60, ticks: { callback: value => value + '%' } } },
-                    plugins: { legend: { display: false } }
-                }
-            });
+            <div class="civilization-card china">
+                <h3>☯️ The Chinese Contribution</h3>
+                <p><strong>Core Problem:</strong> Social collapse, brutal conflict, loss of harmony</p>
+                <p><strong>Primary Innovation:</strong> Tools for role-based character cultivation, reading natural flows, analyzing systemic consequences</p>
+                <p><strong>Key Figures:</strong> Confucius, Laozi, Mozi, Mencius, Zhuangzi</p>
+            </div>
 
-            // PRF Details
-            const prfDetails = {
-                b: { title: 'Belief System (B)', text: "Your probability assessments and confidence levels about moral propositions, with measurable neural correlates in prefrontal regions." },
-                r: { title: 'Rule System (R)', text: "Your procedural knowledge for navigating ethical situations, with weighted decision procedures that activate based on context." },
-                o: { title: 'Ontological System (O)', text: "Your fundamental categories for understanding moral reality—concepts of personhood, responsibility, harm, and justice." },
-                a: { title: 'Authenticity System (A+)', text: "Your standards for evaluating alignment with your core identity, including your Identity Kernel (IK), the invariant structures of your ethical self." },
-                c: { title: 'Coordination Capabilities (C)', text: "Your empirically assessed skills for working with others on ethical challenges, including perspective-taking and conflict resolution." },
-                uev: { title: 'Unified Experience Vector (UEV)', text: "The simultaneous, measurable integration of your Global Feeling Tone, Emotional Motivation Vector, Rational Deliberation Vector, and Action Readiness Vector." }
-            };
+            <h3>4.1 Confucius: Cultivating Character Through Role-Based Practice</h3>
+            <div class="thinker-profile">
+                <h4>Confucius (Kong Fuzi)</h4>
+                <p class="dates">551-479 BCE</p>
+                <p><strong>Observation:</strong> Some communities maintained harmony even amidst chaos</p>
+                <p><strong>Discovery:</strong> Character (ren) is cultivated through repeated practice of role-based behaviors (li)</p>
+            </div>
 
-            const prfDetailTitle = document.getElementById('prf-detail-title');
-            const prfDetailText = document.getElementById('prf-detail-text');
-            document.querySelectorAll('.interactive-card[id^="prf-card-"]').forEach(card => {
-                card.addEventListener('click', () => {
-                    document.querySelectorAll('.interactive-card[id^="prf-card-"]').forEach(c => c.classList.remove('active'));
-                    card.classList.add('active');
-                    const key = card.id.split('-')[2];
-                    prfDetailTitle.innerText = prfDetails[key].title;
-                    prfDetailText.innerText = prfDetails[key].text;
-                });
-            });
+            <div class="principle-box">
+                <h4>🔑 Core Mechanism: "The Doing Shapes the Being"</h4>
+                <p>You become a good colleague not by waiting for collegial feelings, but by <strong>repeatedly practicing helpful and respectful behavior</strong>, which in turn develops the corresponding character.</p>
+                <p>This ancient observation is validated by modern neuroscience: repeated behaviors literally rewire neural pathways.</p>
+            </div>
 
-            // Logic Toolkit Tabs
-            const tabBtns = document.querySelectorAll('.tab-btn');
-            const tabContents = document.querySelectorAll('.tab-content');
-            tabBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const tab = btn.dataset.tab;
-                    tabBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    tabContents.forEach(content => {
-                        if (content.id === `tab-content-${tab}`) {
-                            content.classList.remove('hidden');
-                        } else {
-                            content.classList.add('hidden');
-                        }
-                    });
-                });
-            });
+            <h4>The Five Key Relationships (Wu Lun)</h4>
+            <div class="tool-list">
+<div class="tool-item">
+<strong>Ruler and Subject:</strong> Benevolence from above, loyalty from below
+</div>
+<div class="tool-item">
+<strong>Parent and Child:</strong> Love and care from parents, filial respect from children
+</div>
+<div class="tool-item">
+<strong>Husband and Wife:</strong> Righteous partnership and mutual respect
+</div>
+<div class="tool-item">
+<strong>Elder and Younger Sibling:</strong> Gentle guidance and respectful deference
+</div>
+<div class="tool-item">
+<strong>Friend and Friend:</strong> Trust and mutual understanding between equals
+</div>
+</div><div class="key-point">
+            <h4>🧰 The Method of Xiu Shen (Self-Cultivation)</h4>
+            <p>Confucius developed <strong>a practical technology for capability development through sustained, attentive practice within social roles</strong>.</p>
+            <ul>
+                <li>Practice appropriate behavior in your roles</li>
+                <li>Pay attention to the effects of your actions</li>
+                <li>Refine behavior based on feedback</li>
+                <li>Over time, appropriate action becomes natural (character is formed)</li>
+            </ul>
+        </div>
+
+        <h3>4.2 Laozi and Daoism: Working with Natural Patterns</h3>
+        <div class="thinker-profile">
+            <h4>Laozi (Lao Tzu)</h4>
+            <p class="dates">Dates uncertain, possibly 6th century BCE</p>
+            <p><strong>Method:</strong> Careful observation of natural patterns</p>
+            <p><strong>Discovery:</strong> Wu wei—skillful, non-forced action that aligns with existing momentum</p>
+        </div>
+
+        <div class="quote-box">
+            <p><em>"The highest good is like water, which benefits all things without contending. It flows to places that people disdain, and so is like the Dao."</em></p>
+            <p style="text-align: right; margin-top: 10px;">— Dao De Jing</p>
+        </div>
+
+        <div class="principle-box">
+            <h4>🌊 Wu Wei: Action in Harmony with Natural Flow</h4>
+            <p><strong>Not "non-action"</strong> but skillful action that:</p>
+            <ul>
+                <li>Reads the existing momentum of a situation</li>
+                <li>Works with reality rather than against it</li>
+                <li>Conserves energy by not forcing</li>
+                <li>Knows when to act decisively and when to yield</li>
+            </ul>
+            <p><strong>Training tools:</strong> Quiet observation, developing sensitivity to subtle changes, practicing patience</p>
+        </div>
+
+        <h3>4.3 Mozi: The Discovery of Systemic Consequences</h3>
+        <div class="thinker-profile">
+            <h4>Mozi (Mo Tzu)</h4>
+            <p class="dates">c. 470-391 BCE</p>
+            <p><strong>Problem Identified:</strong> Partial care (favoring one's own family/clan) creates conflict</p>
+            <p><strong>Innovation:</strong> Early consequentialist thinking—judge actions by systemic effects</p>
+        </div>
+
+        <div class="key-point">
+            <h4>🧰 Mohist Tools</h4>
+            <p><strong>1. Impartial Care (Jian Ai):</strong> Extending concern beyond immediate circle to reduce system-wide conflict</p>
+            <p><strong>2. Systematic Argumentation:</strong> Methods for evaluating claims and exposing logical errors</p>
+            <p><strong>3. Consequential Analysis:</strong> Judging actions by their effects on collective flourishing</p>
+        </div>
+
+        <div class="comparison-grid">
+            <div class="comparison-box china">
+                <h4>Confucian Approach</h4>
+                <p><strong>Focus:</strong> Cultivate character through role practice</p>
+                <p><strong>Method:</strong> Repeated ethical behavior shapes the person</p>
+                <p><strong>Goal:</strong> Harmonious society through virtuous individuals</p>
+            </div>
+            <div class="comparison-box china">
+                <h4>Daoist Approach</h4>
+                <p><strong>Focus:</strong> Align with natural patterns</p>
+                <p><strong>Method:</strong> Observe, yield, flow with momentum</p>
+                <p><strong>Goal:</strong> Effortless effectiveness through harmony with Dao</p>
+            </div>
+            <div class="comparison-box china">
+                <h4>Mohist Approach</h4>
+                <p><strong>Focus:</strong> Analyze systemic consequences</p>
+                <p><strong>Method:</strong> Logical argument, impartial evaluation</p>
+                <p><strong>Goal:</strong> Maximum benefit through rational policy</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Greek Tools Section -->
+    <div id="greece" class="content-section">
+        <h2>5.0 Greek Thinkers: Tools for Systematic Inquiry and Understanding Dynamics</h2>
+
+        <div class="insight-box">
+            <h3>Primary Focus: Dynamics (D)</h3>
+            <p>The rise of independent city-states and Athenian democracy created challenges requiring new tools for argumentation, critical analysis, and understanding change patterns.</p>
+        </div>
+
+        <div class="civilization-card greece">
+            <h3>🏛️ The Greek Contribution</h3>
+            <p><strong>Core Problem:</strong> Conflicting laws between cities, need for civic deliberation, understanding change</p>
+            <p><strong>Primary Innovation:</strong> Pattern recognition, systematic questioning, distinguishing control from non-control</p>
+            <p><strong>Key Figures:</strong> Pre-Socratics, Sophists, Socrates, Plato, Aristotle, Stoics, Epicureans</p>
+        </div>
+
+        <h3>5.1 The Ionian Inquiry: Searching for Underlying Patterns</h3>
+        <div class="thinker-profile">
+            <h4>The Pre-Socratic Philosophers</h4>
+            <p class="dates">c. 600-400 BCE</p>
+            <p><strong>Revolutionary Practice:</strong> Looking for underlying natural patterns (logos) beneath surface chaos</p>
+            <p><strong>Key Figures:</strong> Thales, Anaximander, Heraclitus, Parmenides</p>
+        </div>
+
+        <div class="quote-box">
+            <p><em>"You cannot step into the same river twice, for fresh waters are ever flowing in upon you."</em></p>
+            <p style="text-align: right; margin-top: 10px;">— Heraclitus</p>
+        </div>
+
+        <div class="principle-box">
+            <h4>🔍 The Central Analytical Challenge</h4>
+            <p><strong>Identifying persistent patterns within constant change</strong></p>
+            <p>Heraclitus's insight that reality is process raised the question that would drive all subsequent inquiry: How do we find what remains stable in a world of flux?</p>
+        </div>
+
+        <h3>5.2 The Sophists and Socrates: Critical Awareness and Self-Examination</h3>
+        
+        <div class="thinker-profile">
+            <h4>The Sophists</h4>
+            <p class="dates">5th century BCE</p>
+            <p><strong>Observation:</strong> Different cities have completely different laws and customs</p>
+            <p><strong>Discovery:</strong> What seems "natural" is often cultural construction</p>
+            <p><strong>Key Insight:</strong> "Man is the measure of all things" (Protagoras)</p>
+        </div>
+
+        <div class="key-point">
+            <h4>🧰 Sophistic Tools</h4>
+            <ul>
+                <li><strong>Cultural Relativism Awareness:</strong> Recognizing conventions can be changed</li>
+                <li><strong>Rhetoric and Persuasion:</strong> Understanding language as power</li>
+                <li><strong>Critical Distance:</strong> Stepping back from assumed "naturalness" of customs</li>
+            </ul>
+        </div>
+
+        <div class="thinker-profile">
+            <h4>Socrates</h4>
+            <p class="dates">c. 470-399 BCE</p>
+            <p><strong>Problem with Sophists:</strong> If everything is relative, how do we pursue truth and virtue?</p>
+            <p><strong>Innovation:</strong> The Socratic Method—systematic self-examination through questioning</p>
+        </div>
+
+        <div class="principle-box">
+            <h4>🔄 The Socratic Method</h4>
+            <p><strong>A tool for revealing hidden inconsistencies and unexamined assumptions:</strong></p>
+            <ol>
+                <li>Pose a question about a concept (What is justice? courage? virtue?)</li>
+                <li>Examine the proposed definition</li>
+                <li>Find contradictions or counter-examples</li>
+                <li>Refine the definition</li>
+                <li>Repeat until arriving at clearer understanding</li>
+            </ol>
+            <p><strong>Core Insight:</strong> Wisdom is not possessing final answers but the continuous activity of examination—<em>using reasoning to improve reasoning</em>.</p>
+        </div>
+
+        <h3>5.3 Plato: Ideals as Coordination Tools</h3>
+        <div class="thinker-profile">
+            <h4>Plato</h4>
+            <p class="dates">c. 428-348 BCE</p>
+            <p><strong>Question:</strong> If everything changes and people disagree, how can we coordinate around shared goals?</p>
+            <p><strong>Innovation:</strong> Theory of Forms—perfect ideals as reference points</p>
+        </div>
+
+        <div class="key-point">
+            <h4>🎯 Forms as Attractors</h4>
+            <p>From a systems perspective, Plato's Forms function as <strong>powerful coordination tools</strong>:</p>
+            <ul>
+                <li>Create shared navigational reference points</li>
+                <li>Provide common vectors for measuring improvement</li>
+                <li>Enable coordination even amidst disagreement on specifics</li>
+                <li>Example: A perfect ideal of "Justice" orients collective effort even when people disagree about implementation</li>
+            </ul>
+        </div>
+
+        <h3>5.4 Hellenistic Schools: Tools for Personal Resilience</h3>
+        <p>After Alexander the Great's conquests created an unstable, cosmopolitan world, philosophical focus shifted to developing tools for maintaining agency in chaos.</p>
+
+        <div class="comparison-grid">
+            <div class="comparison-box greece">
+                <h4>Stoicism</h4>
+                <p><strong>Key Figures:</strong> Zeno, Epictetus, Marcus Aurelius</p>
+                <p><strong>Core Tool:</strong> Distinguishing what is within your control (judgments, responses) from what is not (external events)</p>
+                <p><strong>Practice:</strong> Focus all energy on what you can control; accept what you cannot</p>
+            </div>
+            <div class="comparison-box greece">
+                <h4>Epicureanism</h4>
+                <p><strong>Key Figure:</strong> Epicurus</p>
+                <p><strong>Core Tool:</strong> Attention discipline—distinguishing necessary desires from artificial ones</p>
+                <p><strong>Practice:</strong> Cultivate simple pleasures (friendship, good food) over luxury and status</p>
+            </div>
+            <div class="comparison-box greece">
+                <h4>Skepticism</h4>
+                <p><strong>Key Figures:</strong> Pyrrho, Sextus Empiricus</p>
+                <p><strong>Core Tool:</strong> Suspending judgment (epochē) when evidence is insufficient</p>
+                <p><strong>Practice:</strong> Maintain cognitive flexibility; avoid dogmatism</p>
+            </div>
+        </div>
+
+        <div class="tool-list">
+            <h4>Practical Stoic Exercises</h4>
+            <div class="tool-item">
+                <strong>Dichotomy of Control:</strong> Daily practice of sorting concerns into "within my control" vs. "outside my control"
+            </div>
+            <div class="tool-item">
+                <strong>Negative Visualization:</strong> Imagining loss to appreciate what you have and prepare emotionally
+            </div>
+            <div class="tool-item">
+                <strong>View from Above:</strong> Zooming out to see your concerns in cosmic perspective
+            </div>
+            <div class="tool-item">
+                <strong>Morning/Evening Review:</strong> Planning your responses to challenges; reviewing how you handled the day
+            </div>
+        </div>
+    </div>
+
+    <!-- Synthesis Section -->
+    <div id="synthesis" class="content-section">
+        <h2>6.0 Synthesis: The Integrated ABCD Framework</h2>
+
+        <div class="insight-box">
+            <h3>The Convergent Discovery</h3>
+            <p>Despite developing in near-total isolation, the thinkers of India, China, and Greece were <span class="highlight">independently discovering different facets of a single, integrated framework</span> for developing human capability.</p>
+        </div>
+
+        <h3>6.1 Mapping Discoveries to ABCD</h3>
+        <p>Each civilization, driven by unique pressures, developed primary expertise that maps onto an integrated framework:</p>
+
+        <table class="framework-table">
+            <thead>
+                <tr>
+                    <th>Civilization</th>
+                    <th>Primary Focus</th>
+                    <th>Key Tools Discovered</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong style="color: #e74c3c;">🕉️ Indian Thinkers</strong></td>
+                    <td><strong style="color: #e74c3c;">Agency (A)</strong></td>
+                    <td>
+                        • Self-inquiry & meditation<br>
+                        • Long-range causal analysis (karma)<br>
+                        • Working with impermanence<br>
+                        • Distinguishing essential from temporary
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong style="color: #f39c12;">☯️ Chinese Thinkers</strong></td>
+                    <td><strong style="color: #f39c12;">Context (C)</strong></td>
+                    <td>
+                        • Role-based practice (Confucius)<br>
+                        • Reading natural flows (wu wei)<br>
+                        • Systemic consequence analysis<br>
+                        • Character cultivation through doing
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong style="color: #3498db;">🏛️ Greek Thinkers</strong></td>
+                    <td><strong style="color: #3498db;">Dynamics (D)</strong></td>
+                    <td>
+                        • Pattern recognition (logos)<br>
+                        • Systematic questioning (Socratic method)<br>
+                        • Control discrimination (Stoics)<br>
+                        • Critical awareness (Sophists)
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>6.2 The "B" in ABCD: Beauty and Awe as Motivational Engine</h3>
+        <div class="insight-box">
+            <h3>The Forgotten Component</h3>
+            <p>The difficult, sustained work of capability development was not fueled by logic alone. The crucial motivational infrastructure was provided by experiences of <span class="highlight">Beauty and Awe</span>—moments that shrink the ego, restore perspective, and connect the individual to something larger.</p>
+        </div>
+
+        <div class="abcd-framework">
+            <div class="abcd-card beauty">
+                <h4>🕉️ Beauty in India</h4>
+                <p><strong>Source:</strong> Direct experience of vastness in meditative states</p>
+                <p><strong>Effect:</strong> Wonder at patterns of mind; ordinary self-concern seen as temporary</p>
+                <p><strong>Motivation:</strong> Compelling vision of liberation from suffering</p>
+            </div>
+            <div class="abcd-card beauty">
+                <h4>☯️ Beauty in China</h4>
+                <p><strong>Source:</strong> Beauty in skillful action (watching a master carpenter)</p>
+                <p><strong>Effect:</strong> Vision of social harmony as achievable ideal</p>
+                <p><strong>Motivation:</strong> Compelling image of society worth generations of effort</p>
+            </div>
+            <div class="abcd-card beauty">
+                <h4>🏛️ Beauty in Greece</h4>
+                <p><strong>Source:</strong> Beauty in logical coherence and mathematical truth</p>
+                <p><strong>Effect:</strong> Deep satisfaction when contradictions resolve</p>
+                <p><strong>Motivation:</strong> Wisdom itself as beautiful attractor</p>
+            </div>
+        </div>
+
+        <div class="quote-box">
+            <h4>Plato's Ladder of Ascent</h4>
+            <p><em>From the Symposium:</em> The path begins with appreciation of physical beauty, moves to the beauty of minds and souls, then to the beauty of laws and institutions, then to the beauty of knowledge itself, and finally to the direct apprehension of Beauty itself—the Form of the Good.</p>
+            <p><strong>This is the clearest ancient expression that Beauty/Awe provides the motivational fuel for sustained capability development.</strong></p>
+        </div>
+
+        <h3>6.3 The Interconnectivity of the Framework</h3>
+        <div class="principle-box">
+            <h4>🔄 A Tightly Integrated System</h4>
+            <p>Agency, Beauty, Context, and Dynamics do not function as separate modules but as a <strong>mutually reinforcing system</strong>:</p>
+            <ul>
+                <li><strong>Agency (A)</strong> requires accurate reading of <strong>Context (C)</strong> that enables and constrains it</li>
+                <li>Static reading of <strong>Context</strong> is useless without understanding <strong>Dynamics (D)</strong>—patterns of change</li>
+                <li>Influencing <strong>Dynamics</strong> requires skillful exercise of <strong>Agency</strong>, completing the loop</li>
+                <li><strong>Beauty/Awe (B)</strong> provides the motivational energy to sustain the difficult work of developing all three</li>
+            </ul>
+        </div>
+
+        <div class="interactive-map">
+            <h3>Explore the ABCD Framework</h3>
+            <p>Click on each component to see how the three traditions contributed:</p>
             
-            // ATCF Chart
-            const atcfCtx = document.getElementById('atcfChart').getContext('2d');
-            new Chart(atcfCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Historical Continuity (HC)', 'Present Integration (PI)', 'Prospective Coherence (PC)', 'Meta-Constructor Capacity (MCC)'],
-                    datasets: [{
-                        label: 'ATCF Components',
-                        data: [25, 25, 25, 25],
-                        backgroundColor: ['rgba(79, 70, 229, 0.7)', 'rgba(30, 64, 175, 0.7)', 'rgba(129, 140, 248, 0.7)', 'rgba(199, 210, 254, 0.7)'],
-                        borderColor: '#f1f5f9',
-                        borderWidth: 2
-                    }]
-                },
-                options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-            });
+            <div class="region-selector" onclick="showABCDInfo('agency', this)">
+                <h4 style="color: #e74c3c;">Agency (A)</h4>
+                <p>Understanding and developing your capacity to act</p>
+            </div>
+            <div class="region-selector" onclick="showABCDInfo('beauty', this)">
+                <h4 style="color: #9b59b6;">Beauty/Awe (B)</h4>
+                <p>The motivational engine that sustains development</p>
+            </div>
+            <div class="region-selector" onclick="showABCDInfo('context', this)">
+                <h4 style="color: #f39c12;">Context (C)</h4>
+                <p>Reading the situation that enables or constrains</p>
+            </div>
+            <div class="region-selector" onclick="showABCDInfo('dynamics', this)">
+                <h4 style="color: #3498db;">Dynamics (D)</h4>
+                <p>Understanding patterns of change over time</p>
+            </div>
 
-            // Cartography Steps
-            const stepDetails = {
-                '1': { title: '1. Cross-Scale Analysis', text: 'Map the coordination requirements across all levels, from individual developers to international bodies. Identify how actions at one scale impact others.' },
-                '2': { title: '2. PRF Proposition Development', text: 'Instead of abstract principles like "AI should be fair," define the specific capabilities development teams must have in their Belief, Rule, and other PRF systems to detect and mitigate bias.' },
-                '3': { title: '3. Strategic Analysis (ATL)', text: 'Use Alternating-Time Temporal Logic to ask: "Does humanity have coalition strategies to ensure ethical AI development, even with conflicting interests and external pressures?" This moves from hope to strategy.' },
-                '4': { title: '4. Agency Assessment (STIT)', text: 'Use STIT logic to identify which specific agents (e.g., a lead engineer, a safety board) have the actual power to "see to it that" an ethical constraint is implemented, clarifying responsibility.' },
-                '5': { title: '5. Temporal Coherence Check (ATCF)', text: 'Assess whether the proposed guidelines will enhance or fragment the long-term ethical coherence of the stakeholders. Will these rules support authentic development or force inauthentic compliance?' },
-                '6': { title: '6. Game-Theoretic Validation', text: 'Test the proposed guidelines in a simulated "game" against serious challenges (e.g., market competition, national security concerns) to ensure they form a "winning strategy" for ethical AI.' }
-            };
+            <div id="abcd-agency" class="result-box">
+                <h3 style="color: #e74c3c;">Agency (A): Your Capacity to Act</h3>
+                <p><strong>Indian Contribution (Primary Focus):</strong></p>
+                <ul>
+                    <li><strong>Self-inquiry:</strong> Distinguishing essential self from temporary phenomena</li>
+                    <li><strong>Karma understanding:</strong> How actions compound to shape the actor</li>
+                    <li><strong>Meditation:</strong> Training attention and awareness</li>
+                    <li><strong>Working with impermanence:</strong> Relating skillfully to change</li>
+                </ul>
+                <p><strong>Chinese Contribution:</strong></p>
+                <ul>
+                    <li><strong>Character cultivation:</strong> The doing shapes the being</li>
+                    <li><strong>Role-based practice:</strong> Developing agency through relationships</li>
+                </ul>
+                <p><strong>Greek Contribution:</strong></p>
+                <ul>
+                    <li><strong>Self-examination:</strong> Socratic method for understanding your own mind</li>
+                    <li><strong>Stoic control:</strong> Focus on what's within your power</li>
+                </ul>
+            </div>
 
-            const stepItems = document.querySelectorAll('.step-item');
-            const stepDetailTitle = document.getElementById('step-detail-title');
-            const stepDetailText = document.getElementById('step-detail-text');
+            <div id="abcd-beauty" class="result-box">
+                <h3 style="color: #9b59b6;">Beauty/Awe (B): The Motivational Engine</h3>
+                <p><strong>Why capability development requires Beauty/Awe:</strong></p>
+                <ul>
+                    <li>Sustained practice is difficult and requires strong motivation</li>
+                    <li>Logical arguments alone rarely inspire transformative effort</li>
+                    <li>Experiences of awe shrink ego and restore perspective</li>
+                    <li>Beauty connects individual to purpose larger than survival</li>
+                </ul>
+                <p><strong>Sources across traditions:</strong></p>
+                <ul>
+                    <li><strong>India:</strong> Direct meditative experience of vastness; wonder at mind's patterns</li>
+                    <li><strong>China:</strong> Beauty in skillful action; vision of harmonious society</li>
+                    <li><strong>Greece:</strong> Beauty in logical coherence; wisdom as intrinsically attractive</li>
+                </ul>
+                <p><strong>Plato's insight:</strong> The ladder of ascent from physical beauty to Beauty itself shows how aesthetic experience drives philosophical development.</p>
+            </div>
 
-            function updateStepView(step) {
-                 stepItems.forEach(item => item.classList.remove('active'));
-                 document.getElementById(`step-${step}`).classList.add('active');
-                 stepDetailTitle.innerText = stepDetails[step].title;
-                 stepDetailText.innerText = stepDetails[step].text;
-            }
+            <div id="abcd-context" class="result-box">
+                <h3 style="color: #f39c12;">Context (C): Reading Your Situation</h3>
+                <p><strong>Chinese Contribution (Primary Focus):</strong></p>
+                <ul>
+                    <li><strong>Role awareness:</strong> Understanding your position in social relationships</li>
+                    <li><strong>Wu wei:</strong> Reading natural flows and working with momentum</li>
+                    <li><strong>Systemic thinking:</strong> Analyzing how actions ripple through systems</li>
+                    <li><strong>Social harmony focus:</strong> Understanding how individual actions affect collective</li>
+                </ul>
+                <p><strong>Indian Contribution:</strong></p>
+                <ul>
+                    <li><strong>Karma analysis:</strong> Understanding long-range causal contexts</li>
+                    <li><strong>Impermanence awareness:</strong> Everything exists in context of change</li>
+                </ul>
+                <p><strong>Greek Contribution:</strong></p>
+                <ul>
+                    <li><strong>Cultural relativism:</strong> Recognizing conventions vary by context</li>
+                    <li><strong>Political analysis:</strong> Understanding civic context and justice</li>
+                </ul>
+            </div>
 
-            stepItems.forEach(item => {
-                item.addEventListener('click', () => {
-                    const step = item.id.split('-')[1];
-                    updateStepView(step);
+            <div id="abcd-dynamics" class="result-box">
+                <h3 style="color: #3498db;">Dynamics (D): Understanding Change Patterns</h3>
+                <p><strong>Greek Contribution (Primary Focus):</strong></p>
+                <ul>
+                    <li><strong>Logos:</strong> Seeking underlying patterns beneath surface change</li>
+                    <li><strong>Heraclitus:</strong> Reality as process—"you can't step in the same river twice"</li>
+                    <li><strong>Socratic method:</strong> Iterative questioning reveals dynamic understanding</li>
+                    <li><strong>Stoic exercises:</strong> Distinguishing what changes from what you control</li>
+                </ul>
+                <p><strong>Chinese Contribution:</strong></p>
+                <ul>
+                    <li><strong>Observation of nature:</strong> Learning from water, trees, seasons</li>
+                    <li><strong>Yin-yang:</strong> Understanding complementary forces and cycles</li>
+                    <li><strong>Character development:</strong> How repeated actions create lasting change</li>
+                </ul>
+                <p><strong>Indian Contribution:</strong></p>
+                <ul>
+                    <li><strong>Impermanence (anicca):</strong> All phenomena arise and pass</li>
+                    <li><strong>Dependent origination:</strong> Understanding causal chains and feedback loops</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="principle-box">
+            <h4>🎯 The Integrated Wisdom</h4>
+            <p><strong>To live an examined life and coordinate effectively, you need:</strong></p>
+            <ol>
+                <li><strong>Agency (A):</strong> Understand and develop your capacity to act</li>
+                <li><strong>Beauty (B):</strong> Connect to sources of awe that motivate sustained effort</li>
+                <li><strong>Context (C):</strong> Accurately read the situations that enable and constrain</li>
+                <li><strong>Dynamics (D):</strong> Understand patterns of change to find leverage points</li>
+            </ol>
+            <p>The ancient thinkers discovered that these four dimensions work together as an <strong>integrated system for human flourishing and coordination</strong>.</p>
+        </div>
+    </div>
+
+    <!-- Interactive Explorer Section -->
+    <div id="explorer" class="content-section">
+        <h2>7.0 Interactive Explorer: The Ongoing Evolution</h2>
+
+        <div class="insight-box">
+            <h3>The Workshop Continues Growing</h3>
+            <p>The thinkers of the Axial Age left humanity a profound inheritance: a workshop filled with practical tools. This workshop is still growing today as traditions meet, synthesize, and as new challenges demand new solutions.</p>
+        </div>
+
+        <h3>Critical Questions for Today</h3>
+        <div class="civilization-grid">
+            <div class="civilization-card">
+                <h3>🌐 Modern Challenges</h3>
+                <p><strong>Misinformation:</strong> How do ancient tools for critical thinking apply to social media?</p>
+                <p><strong>Climate Change:</strong> What coordination capabilities do we need for global cooperation?</p>
+                <p><strong>Polarization:</strong> Can we use wu wei principles to work with rather than against social momentum?</p>
+            </div>
+            <div class="civilization-card">
+                <h3>🔧 Your Practice</h3>
+                <p><strong>Which tools resonate most?</strong> Socratic questioning? Confucian role practice? Buddhist mindfulness?</p>
+                <p><strong>Where are your gaps?</strong> Strong in Agency but weak in Context-reading? Good at Dynamics but unmotivated (lacking Beauty)?</p>
+            </div>
+            <div class="civilization-card">
+                <h3>🚀 Continued Development</h3>
+                <p><strong>You are not a passive inheritor.</strong> By choosing which tools to learn, practice, and refine, you participate in the continued development of this remarkable human capability engine.</p>
+            </div>
+        </div>
+
+        <h3>Explore Connections</h3>
+        <div class="interactive-map">
+            <p>Select a modern challenge to see how ancient tools might apply:</p>
+            
+            <div class="region-selector" onclick="showModernApplication('social-media', this)">
+                <h4>📱 Social Media & Information</h4>
+                <p>Filter bubbles, misinformation, attention economy</p>
+            </div>
+            <div class="region-selector" onclick="showModernApplication('work-life', this)">
+                <h4>💼 Work-Life Balance</h4>
+                <p>Burnout, meaning, role conflicts</p>
+            </div>
+            <div class="region-selector" onclick="showModernApplication('climate', this)">
+                <h4>🌍 Climate Coordination</h4>
+                <p>Global cooperation, long-term thinking</p>
+            </div>
+            <div class="region-selector" onclick="showModernApplication('polarization', this)">
+                <h4>🤝 Political Polarization</h4>
+                <p>Bridging differences, productive disagreement</p>
+            </div>
+
+            <div id="modern-social-media" class="result-box">
+                <h3>Applying Ancient Tools to Social Media</h3>
+                <h4>The Challenge:</h4>
+                <p>Information overload, filter bubbles, manipulation of attention, difficulty distinguishing truth from falsehood</p>
+                
+                <h4>🕉️ Indian Tools:</h4>
+                <ul>
+                    <li><strong>Distinguishing essential from temporary:</strong> Is this outrage essential or a passing reaction?</li>
+                    <li><strong>Attention training (meditation):</strong> Notice when attention is hijacked; return to chosen focus</li>
+                    <li><strong>Impermanence awareness:</strong> This trending topic will pass; does it warrant this much energy?</li>
+                </ul>
+                
+                <h4>☯️ Chinese Tools:</h4>
+                <ul>
+                    <li><strong>Wu wei:</strong> Don't force engagement; sometimes not responding is the skillful action</li>
+                    <li><strong>Systemic consequences:</strong> How does my sharing/commenting affect the broader information ecosystem?</li>
+                    <li><strong>Role awareness:</strong> What role am I playing? Amplifier? Moderator? Bridge?</li>
+                </ul>
+                
+                <h4>🏛️ Greek Tools:</h4>
+                <ul>
+                    <li><strong>Socratic questioning:</strong> What assumptions underlie this claim? What would disprove it?</li>
+                    <li><strong>Sophistic awareness:</strong> Recognize persuasive techniques being used</li>
+                    <li><strong>Stoic control:</strong> I can't control what others post, but I can control my response</li>
+                    <li><strong>Skeptical suspension:</strong> When evidence is unclear, don't rush to judgment</li>
+                </ul>
+            </div>
+
+            <div id="modern-work-life" class="result-box">
+                <h3>Applying Ancient Tools to Work-Life Balance</h3>
+                <h4>The Challenge:</h4>
+                <p>Burnout from overwork, loss of meaning, role conflicts between professional and personal life</p>
+                
+                <h4>🕉️ Indian Tools:</h4>
+                <ul>
+                    <li><strong>Distinguishing essential from temporary:</strong> Is this career crisis about my core identity or temporary circumstances?</li>
+                    <li><strong>Karma awareness:</strong> How are my daily work habits shaping who I'm becoming?<li><strong>Mindfulness practice:</strong> Bring full attention to each activity rather than constant multitasking</li>
+                    </ul><h4>☯️ Chinese Tools:</h4>
+                <ul>
+                    <li><strong>Role-based practice (Confucius):</strong> Clarify your roles (parent, professional, friend) and practice each with full presence</li>
+                    <li><strong>Wu wei:</strong> Work with natural rhythms rather than constant forcing; identify when to push and when to rest</li>
+                    <li><strong>Character cultivation:</strong> Your work habits are building your character—what kind of person are they creating?</li>
+                    <li><strong>Systemic thinking:</strong> How does your overwork affect family, health, community?</li>
+                </ul>
+                
+                <h4>🏛️ Greek Tools:</h4>
+                <ul>
+                    <li><strong>Socratic questioning:</strong> Why am I working this hard? What assumptions about success drive me?</li>
+                    <li><strong>Stoic control:</strong> Distinguish what's truly within your control (your effort, boundaries) from what's not (others' expectations, economic system)</li>
+                    <li><strong>Epicurean analysis:</strong> Which desires are necessary (meaningful work, basic security) vs. artificial (status, luxury)?</li>
+                    <li><strong>Aristotelian mean:</strong> Finding balance between deficiency (no ambition) and excess (workaholism)</li>
+                </ul>
+            </div>
+
+            <div id="modern-climate" class="result-box">
+                <h3>Applying Ancient Tools to Climate Coordination</h3>
+                <h4>The Challenge:</h4>
+                <p>Global cooperation across different cultures and values, long-term thinking, coordinating while respecting diverse motivations</p>
+                
+                <h4>🕉️ Indian Tools:</h4>
+                <ul>
+                    <li><strong>Long-range causal analysis (karma):</strong> Understanding how present actions compound into future consequences</li>
+                    <li><strong>Impermanence work:</strong> Accepting that our way of life is changing; working skillfully with that reality</li>
+                    <li><strong>Interdependence:</strong> All beings are interconnected—harm to ecosystem is harm to self</li>
+                </ul>
+                
+                <h4>☯️ Chinese Tools:</h4>
+                <ul>
+                    <li><strong>Systemic consequences (Mozi):</strong> Analyzing how local actions create global effects</li>
+                    <li><strong>Wu wei:</strong> Working with existing momentum (economic trends, technology shifts) rather than pure force</li>
+                    <li><strong>Harmony focus:</strong> Finding ways humans can live in harmony with natural systems</li>
+                    <li><strong>Compatible capabilities:</strong> Different nations can coordinate through compatible actions despite different ultimate values (economic, religious, secular)</li>
+                </ul>
+                
+                <h4>🏛️ Greek Tools:</h4>
+                <ul>
+                    <li><strong>Pattern recognition:</strong> Understanding climate as dynamic system with feedback loops</li>
+                    <li><strong>Long-term thinking:</strong> Using reason to overcome short-term bias</li>
+                    <li><strong>Ideals as attractors (Plato):</strong> Shared vision of sustainable future as coordination point even when details differ</li>
+                    <li><strong>Critical questioning:</strong> Examining assumptions about growth, consumption, progress</li>
+                </ul>
+                
+                <h4>🔑 Key Insight from History:</h4>
+                <p><strong>Coordination requires compatible capabilities, not identical beliefs.</strong> Different nations can work on climate with different motivations (economic opportunity, religious stewardship, secular environmentalism) as long as their <em>actions</em> are compatible.</p>
+            </div>
+
+            <div id="modern-polarization" class="result-box">
+                <h3>Applying Ancient Tools to Political Polarization</h3>
+                <h4>The Challenge:</h4>
+                <p>Deep disagreements, inability to find common ground, breakdown of productive dialogue, tribalism</p>
+                
+                <h4>🕉️ Indian Tools:</h4>
+                <ul>
+                    <li><strong>Distinguishing essential from temporary:</strong> Is this political position core to who I am, or a reaction to circumstances?</li>
+                    <li><strong>Working with attachments:</strong> Notice how clinging to being "right" creates suffering</li>
+                    <li><strong>Meditation on interconnection:</strong> Recognition that we're bound together regardless of political views</li>
+                </ul>
+                
+                <h4>☯️ Chinese Tools:</h4>
+                <ul>
+                    <li><strong>Role-based practice:</strong> In role of citizen, practice behaviors that build civic character regardless of party</li>
+                    <li><strong>Wu wei in dialogue:</strong> Don't force agreement; create conditions where understanding can emerge</li>
+                    <li><strong>Systemic thinking:</strong> How does my contempt for "the other side" feed the broader polarization?</li>
+                    <li><strong>Finding harmony:</strong> Look for overlapping concerns beneath different policy preferences</li>
+                </ul>
+                
+                <h4>🏛️ Greek Tools:</h4>
+                <ul>
+                    <li><strong>Socratic method:</strong> Ask genuine questions to understand others' reasoning, not to trap them</li>
+                    <li><strong>Sophistic awareness:</strong> Recognize that values differ by "city" (context/culture)—this is expected, not scandalous</li>
+                    <li><strong>Stoic control:</strong> Can't control others' views; can control my response and civic participation</li>
+                    <li><strong>Plato's ideals:</strong> Shared commitment to democratic process/justice as attractor even when disagreeing on specifics</li>
+                    <li><strong>Aristotelian friendship:</strong> Practice civic friendship—goodwill toward fellow citizens despite disagreement</li>
+                </ul>
+                
+                <h4>🔑 Historical Lesson:</h4>
+                <p>The Axial Age thinkers developed these tools in contexts of <strong>profound disagreement</strong>—Warring States China, competing Greek city-states, sectarian conflicts in India. The tools were designed precisely for navigating difference, not eliminating it.</p>
+            </div>
+        </div>
+
+        <h3>Building Your Own Practice</h3>
+        <div class="tool-list">
+            <h4>Getting Started: A Simple Framework</h4>
+            <div class="tool-item">
+                <strong>Week 1: Assess Your Current Capabilities</strong>
+                <p>Which dimension needs most work? Agency (self-understanding)? Context (reading situations)? Dynamics (understanding change)? Beauty (motivation)?</p>
+            </div>
+            <div class="tool-item">
+                <strong>Week 2-4: Choose One Practice from One Tradition</strong>
+                <p>Don't try to master everything. Pick one tool that addresses your gap: Daily Socratic journaling? Confucian role practice? Buddhist meditation?</p>
+            </div>
+            <div class="tool-item">
+                <strong>Month 2-3: Develop Consistency</strong>
+                <p>Practice daily for 10-15 minutes. The goal is not perfection but consistent engagement. "The doing shapes the being."</p>
+            </div>
+            <div class="tool-item">
+                <strong>Month 4+: Add Complementary Practices</strong>
+                <p>Once one practice is habitual, add tools from other traditions. Build an integrated toolkit addressing A, B, C, and D.</p>
+            </div>
+            <div class="tool-item">
+                <strong>Ongoing: Participate in the Workshop</strong>
+                <p>You're not just using ancient tools—you're testing them in new contexts, adapting them, potentially discovering new capabilities. You're part of the 2,500-year tradition of the capability engine.</p>
+            </div>
+        </div>
+
+        <div class="insight-box">
+            <h3>Conclusion: You Are the Next Chapter</h3>
+            <p>The Axial Age thinkers discovered that <strong>humans can deliberately develop their own capacities</strong>. This recursive capability—using reasoning to improve reasoning, using practices to improve practice—is humanity's greatest invention.</p>
+            
+            <p>The tools they developed—for self-examination, social coordination, and personal resilience—are not museum pieces. They are <span class="highlight">active, living practices</span> that become more powerful as more people learn to use them.</p>
+            
+            <p><strong>The workshop continues to grow.</strong> As traditions meet and synthesize, as new challenges emerge, new tools are discovered. The question is not whether this evolution continues—it's whether you choose to participate in it.</p>
+            
+            <p><strong>What new problems are you facing that require new capabilities?</strong><br>
+            <strong>Which ancient tools help you face them?</strong><br>
+            <strong>What might you discover that extends this 2,500-year legacy?</strong></p>
+            
+            <p style="text-align: center; margin-top: 30px; font-size: 1.2em; color: #667eea;"><em>You are not merely an inheritor of this workshop.<br>You are a builder.</em></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tab navigation
+    function showTab(tabName, buttonElement) {
+        // Hide all content sections
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(section => section.classList.remove('active'));
+        
+        // Remove active class from all buttons
+        const buttons = document.querySelectorAll('.tab-button');
+        buttons.forEach(button => button.classList.remove('active'));
+        
+        // Show selected section
+        document.getElementById(tabName).classList.add('active');
+        
+        // Add active class to clicked button
+        buttonElement.classList.add('active');
+        
+        // Scroll to top smoothly
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ABCD Framework exploration
+    function showABCDInfo(component, element) {
+        // Hide all ABCD info boxes
+        const boxes = document.querySelectorAll('[id^="abcd-"]');
+        boxes.forEach(box => box.classList.remove('show'));
+        
+        // Remove selected class from all selectors
+        const selectors = document.querySelectorAll('.region-selector');
+        selectors.forEach(s => s.classList.remove('selected'));
+        
+        // Show selected info
+        document.getElementById('abcd-' + component).classList.add('show');
+        
+        // Add selected class
+        element.classList.add('selected');
+    }
+
+    // Modern applications exploration
+    function showModernApplication(app, element) {
+        // Hide all modern application boxes
+        const boxes = document.querySelectorAll('[id^="modern-"]');
+        boxes.forEach(box => box.classList.remove('show'));
+        
+        // Remove selected class from all selectors
+        const selectors = element.parentElement.querySelectorAll('.region-selector');
+        selectors.forEach(s => s.classList.remove('selected'));
+        
+        // Show selected application
+        document.getElementById('modern-' + app).classList.add('show');
+        
+        // Add selected class
+        element.classList.add('selected');
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Capability Engine loaded successfully!');
+        // Foundation tab is already active by default
+    });
+
+    // Smooth scroll for internal links (if any are added later)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
                 });
-            });
-            updateStepView('1');
+            }
         });
-    </script>
-</body>
+    });
+</script></body>
 </html>
-
+```
